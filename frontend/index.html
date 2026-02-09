@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Jennifer Luengo">
+    <title>FIS - Ferretería Industrial del Sur</title>
+    <link rel="icon" type="image/png" href="./imagenes/favicon/icono.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!--WhatsApp Float-->
+    <a href="https://wa.me/+5492995010054?text=Hola,%20me%20interesa%20un%20producto%20de%20Ferretería%20Industrial%20del%20Sur" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!--HEADER-->
+    <header class="header">
+        <div class="container header__content">
+            <div class="logo">
+                <div class="logo__img">FIS</div>
+                <div class="logo__text">
+                    <h1>Ferreteria Industrial</h1>
+                    <span>del Sur</span>
+                </div>
+            </div>  
+            
+            <!-- CONTROLES DE USUARIO - FIJADO -->
+            <div class="user-controls">
+                <div class="user-info" id="usuario-info" style="display: none;">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="user-name"></span>
+                </div>
+                
+                <button id="login-btn" class="btn btn--outline btn--sm">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+                
+                <button id="logout-btn" class="btn btn--outline btn--sm" style="display: none;">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </button>
+                
+                <button id="admin-panel-btn" class="btn btn--admin btn--sm" style="display: none;">
+                    <i class="fas fa-cogs"></i> Panel Admin
+                </button>
+            </div>
+                
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li class="nav__item">
+                        <a href="#inicio" class="nav__link nav__link--active"><i class="fas fa-home"></i> Inicio</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#categorias" class="nav__link"><i class="fas fa-th-large"></i> Categorias</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#productos" class="nav__link"><i class="fas fa-tools"></i> Productos</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#contacto" class="nav__link"><i class="fas fa-envelope"></i> Contacto</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="nav__icons">
+                <div class="cart__icon" id="cart__icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart__count" id="cart-count">0</span>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!--HERO SECTION-->
+    <section class="hero" id="inicio">
+        <div class="container hero__content">
+            <h2 class="hero__title">Tu Ferreteria Industrial de Confianza</h2>
+            <p class="hero__description">Herramientas profesionales, materiales de construcción y equipamiento industrial de la más alta calidad para tus proyectos.</p>
+            <a href="#productos" class="btn btn--primary">Ver Catálogo</a>
+
+        <!--BARRA DE BUSQUEDA-->
+            <div class="search__container">
+                <form class="search-form" action="#" method="GET" role="search">   
+                    <input type="search" class="search-input" placeholder="Buscar productos..." aria-label="Buscar productos" name="q" required>
+                    <button type="submit" class="search-btn" aria-label="Buscar">
+                        <i class="fas fa-search"></i>
+                        <span class="sr-only">Buscar</span>
+                    </button>
+                </form>
+            </div> 
+        </div>
+    </section>
+
+    <!--CATEGORIAS-->
+    <section class="section categories" id="categorias">
+        <div class="container">
+            <h2 class="section__title">Nuestras Categorías</h2>
+            <div class="categories__grid">
+                <div class="category-card">
+                    <div class="category-card__icon">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <h3 class="category-card__title">Herramientas Manuales</h3>
+                    <p class="category-card__description">Llaves, destornilladores y más</p>
+                    <a href="#" class="btn btn--primary">Ver Productos</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-card__icon">
+                        <i class="fas fa-tools"></i>
+                    </div>  
+                    <h3 class="category-card__title">Herramientas Eléctricas</h3>
+                    <p class="category-card__description">Taladros, sierras y amoladoras</p>
+                    <a href="#" class="btn btn--primary">Ver Productos</a>       
+                </div>
+                <div class="category-card">
+                    <div class="category-card__icon"> 
+                        <i class="fas fa-bolt"></i>
+                    </div>  
+                    <h3 class="category-card__title">Material Eléctrico</h3>
+                    <p class="category-card__description">Cables, enchufes, tableros y más</p>
+                    <a href="#" class="btn btn--primary">Ver Productos</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-card__icon">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>  
+                    <h3 class="category-card__title">Seguridad Industrial</h3>
+                    <p class="category-card__description">Cascos, guantes, lentes y más</p>
+                    <a href="#" class="btn btn--primary">Ver Productos</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-card__icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3 class="category-card__title">Materiales de Construcción</h3>
+                    <p class="category-card__description">Cemento, arena, ladrillos y más</p>
+                    <a href="#" class="btn btn--primary">Ver Productos</a>
+                </div>
+                <div class="category-card">
+                    <div class="category-card__icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3 class="category-card__title">Pinturas Industriales</h3>
+                    <p class="category-card__description">Esmaltes, Anticorrosivas, Aerosoles y más</p>
+                    <a href="#" class="btn btn--primary">Ver Productos</a>
+                </div>
+            </div>
+        </div>  
+    </section>
+    
+    <!--PRODUCTOS Destacados-->
+    <section class="section products" id="productos">
+        <div class="container">
+            <h2 class="section__title">Productos Destacados</h2>
+            <h3 class="section__subtitle">Las mejores ofertas y productos más vendidos</h3>
+            
+            <!-- CONTENEDOR PARA PRODUCTOS DINÁMICOS -->
+            <div id="productos-container" class="products__grid">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    <p>Cargando productos...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!--MEDIOS DE PAGO-->
+    <section class="section payment-methods" id="medios-de-pago">
+        <div class="container">
+            <h2 class="section__title">Medios de Pago</h2>
+            <div class="payment__grid">
+                <div class="payment-card">
+                    <div class="payment-card__icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3 class="payment-card__title">Tarjetas de Crédito/Débito</h3>
+                    <p class="payment-card__description">Aceptamos Visa, MasterCard y American Express</p>
+                </div>
+                <div class="payment-card">
+                    <div class="payment-card__icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3 class="payment-card__title">Efectivo</h3>
+                    <p class="payment-card__description">Pago en efectivo en nuestra tienda física</p>    
+                </div>
+                <div class="payment-card">
+                    <div class="payment-card__icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3 class="payment-card__title">Transferencia</h3>
+                    <p class="payment-card__description">Transferencias Bancarias Directas</p>
+                </div>
+                <div class="payment-card">
+                    <div class="payment-card__icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>  
+                    <h3 class="payment-card__title">Pago Móvil</h3>
+                    <p class="payment-card__description">Pago a través de aplicaciones móviles</p>
+                </div>
+            </div>  
+        </div>
+    </section>
+    
+    <!--FORMULARIO DE CONTACTO-->
+    <section class="section contact" id="contacto">
+        <div class="container">
+            <h2 class="section__title">Solicita tu cotización</h2>
+            <div class="contact__container">
+                <div class="contact-form">
+                    <form id="quote-form">
+                        <div class="form__group">
+                            <label for="name" class="form__label">Nombre Completo</label>
+                            <input type="text" id="name" class="form__control" required>
+                        </div>
+                        <div class="form__group">
+                            <label for="email" class="form__label">Correo Electrónico</label>
+                            <input type="email" id="email" class="form__control" required>
+                        </div>
+                        <div class="form__group">
+                            <label for="phone" class="form__label">Teléfono</label>
+                            <input type="tel" id="phone" class="form__control" required>
+                        </div>
+                        <div class="form__group">
+                            <label for="product" class="form__label">Producto de Interés</label>
+                            <select id="product" class="form__control" required>
+                                <option value="">Selecciona un producto</option>
+                                <option value="Taladro Percutor Profesional">Taladro Percutor Profesional</option>
+                                <option value="Set de Llaves Combinadas">Set de Llaves Combinadas</option>
+                                <option value="Kit de Seguridad">Kit de Seguridad</option>
+                                <option value="Cable Eléctrico 2x2.5mm">Cable Eléctrico 2x2.5mm</option>
+                                <option value="Otro">Otro producto</option> 
+                            </select>
+                        </div>
+                        <div class="form__group">
+                            <label for="message" class="form__label">Mensaje Adicional</label>
+                            <textarea id="message" class="form__control" placeholder="Describe tu solicitud o consulta..." required></textarea> 
+                        </div>
+                        <button type="submit" class="btn btn--primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Solicitar Cotización
+                        </button>    
+                    </form>
+                </div>
+                
+                <div class="contact__info">
+                    <div class="info-item">
+                        <div class="info-item__icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="info-item__content">
+                            <h3>Horario de Atención</h3>
+                            <p>Lunes a Viernes: 8:00 - 19:00<br> Sábado: 9:00 - 14:00</p>
+                        </div>
+                    </div>  
+                    <div class="info-item">
+                        <div class="info-item__icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="info-item__content">
+                            <h3>Teléfono</h3>
+                            <p>+54 9 299 5010054</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-item__icon">
+                            <i class="fas fa-envelope"></i> 
+                        </div>
+                        <div class="info-item__content">
+                            <h3>Email</h3>
+                            <p>contacto@ferreteriadelsur.com</p>
+                        </div>  
+                    </div>
+                    <div class="info-item">
+                        <div class="info-item__icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>      
+                        <div class="info-item__content">
+                            <h3>Dirección</h3>
+                            <p>Av. Industrial 1234, Neuquen, Argentina</p> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!--CARRITO DE COMPRAS-->
+    <div class="overlay" id="overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart__header">
+            <h3>Tu Carrito de Compras</h3>
+            <button class="cart__close" id="close-cart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="cart__body">
+            <div class="cart__empty" id="cart-empty">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Tu carrito está vacío.</p>
+            </div>
+
+            <div class="cart__items" id="cart-items"></div>  
+        </div>
+
+        <div class="cart__footer">
+            <div class="cart__summary">
+                <div class="cart__count">
+                    <span id="cart-count-sidebar">0</span> productos
+                </div>
+                <div class="cart__total">
+                    <span>Total:</span>
+                    <span id="cart-total">$0</span>
+                </div>  
+            </div>
+
+            <div class="cart__actions">
+                <button class="btn btn--primary" id="checkout-btn">
+                    <i class="fas fa-shopping-basket"></i> Finalizar Compra
+                </button>
+                <button class="btn btn--secondary" id="clear-cart-btn">
+                    <i class="fas fa-trash"></i> Vaciar Carrito
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMACIÓN DE PAGO -->
+    <div id="paymentModal" class="modal">
+        <div class="modal__content modal__content--large">
+            <div class="modal__header">
+                <h2><i class="fas fa-credit-card"></i> Finalizar Compra</h2>
+                <button id="close-payment" class="modal__close">&times;</button>
+            </div>
+            
+            <div id="paymentMessage" class="payment-message" style="display: none;"></div>
+            
+            <form id="paymentForm">
+                <div class="modal__body">
+                    <!-- Resumen del Pedido -->
+                    <div class="payment-section">
+                        <h3><i class="fas fa-shopping-cart"></i> Resumen del Pedido</h3>
+                        <div id="orderItems" class="order-items">
+                            <!-- Los productos se cargarán aquí -->
+                        </div>
+                        <div class="order-total">
+                            <strong>Total:</strong>
+                            <span id="orderTotal">$0</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Información de Envío -->
+                    <div class="payment-section">
+                        <h3><i class="fas fa-truck"></i> Información de Envío</h3>
+                        <div class="form-group">
+                            <label for="shippingAddress">Dirección de Entrega:</label>
+                            <textarea id="shippingAddress" rows="3" placeholder="Ingresa tu dirección completa" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="shippingPhone">Teléfono de Contacto:</label>
+                            <input type="tel" id="shippingPhone" placeholder="Tu número de teléfono" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Método de Pago -->
+                    <div class="payment-section">
+                        <h3><i class="fas fa-wallet"></i> Método de Pago</h3>
+                        <div class="payment-methods">
+                            <label class="payment-method active">
+                                <input type="radio" name="paymentMethod" value="tarjeta" checked>
+                                <div class="payment-method__content">
+                                    <i class="fas fa-credit-card"></i>
+                                    <span>Tarjeta de Crédito/Débito</span>
+                                </div>
+                            </label>
+                            
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="transferencia">
+                                <div class="payment-method__content">
+                                    <i class="fas fa-university"></i>
+                                    <span>Transferencia Bancaria</span>
+                                </div>
+                            </label>
+                            
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="efectivo">
+                                <div class="payment-method__content">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    <span>Efectivo al Recibir</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Información del Usuario -->
+                    <div class="payment-section">
+                        <h3><i class="fas fa-user"></i> Información del Cliente</h3>
+                        <div class="user-info">
+                            <p><strong>Nombre:</strong> <span id="userName">No identificado</span></p>
+                            <p><strong>Email:</strong> <span id="userEmail">No especificado</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal__footer">
+                    <button type="button" id="cancelPayment" class="btn btn--secondary">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                    <button type="submit" id="confirmPurchase" class="btn btn--success">
+                        <i class="fas fa-check"></i> Confirmar Compra
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Overlay para modal de pago -->
+    <div id="payment-overlay" class="modal-overlay"></div>
+
+    <!--LOGIN/REGISTRO MODAL-->
+    <div class="login-modal" id="login-modal">
+        <div class="modal-header">
+            <h3 id="modal-title">Iniciar Sesión</h3>
+            <button class="modal-close" id="close-login">&times;</button>
+        </div>
+        <div class="modal-body">
+            <!--FORMULARIO LOGIN-->
+            <form id="login-form" style="display: block;">
+                <div class="form__group">
+                    <label>Email</label>
+                    <input type="email" id="login-email" placeholder="correoelectronico@ejemplo.com" required class="form__control">
+                </div>
+                <div class="form__group">
+                    <label>Contraseña</label>
+                    <input type="password" id="login-password" placeholder="Tu contraseña" required class="form__control">
+                </div>
+                <button type="submit" class="btn btn--primary">Iniciar Sesión</button>
+                <p style="text-align: center; margin-top:15px;">¿No tienes cuenta? <a href="#" id="go-register">Registrate aquí</a></p>
+            </form>
+
+            <!--FORMULARIO REGISTRO-->
+            <form id="register-form" style="display: none;">
+                <div class="form__group">
+                    <label>Nombre completo</label>
+                    <input type="text" id="register-name" placeholder="Tu nombre" required class="form__control">
+                </div>
+                <div class="form__group">
+                    <label>Email</label>
+                    <input type="email" id="register-email" placeholder="correoelectronico@ejemplo.com" required class="form__control">
+                </div>
+                <div class="form__group">
+                    <label>Contraseña</label>
+                    <input type="password" id="register-password" placeholder="Minimo 6 caracteres" required class="form__control">
+                </div>
+                <div class="form__group">
+                    <label>Confirmar Contraseña</label>
+                    <input type="password" id="register-confirm" placeholder="Repite la contraseña" required class="form__control">
+                </div>
+                <button type="submit" class="btn btn--primary">Crear Cuenta</button>
+                <p style="text-align: center; margin-top: 15px;">¿Ya tienes tu cuenta? <a href="#" id="go-login">Iniciar Sesión</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!--PANEL DE ADMINISTRACIÓN-->
+    <div id="admin-panel" class="admin-panel" style="display: none;">
+        <div class="admin-panel__header">
+            <h2><i class="fas fa-cogs"></i> Panel de Administración</h2>
+            <button id="close-admin" class="btn btn--secondary">
+                <i class="fas fa-times"></i> Cerrar
+            </button>
+        </div>
+        
+        <div class="admin-panel__content">
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <h3><i class="fas fa-boxes"></i> Productos</h3>
+                    <p class="stat-number">6</p>
+                </div>
+                <div class="stat-card">
+                    <h3><i class="fas fa-shopping-cart"></i> Órdenes</h3>
+                    <p class="stat-number">1</p>
+                </div>
+                <div class="stat-card">
+                    <h3><i class="fas fa-users"></i> Usuarios</h3>
+                    <p class="stat-number">2</p>
+                </div>
+                <div class="stat-card">
+                    <h3><i class="fas fa-chart-line"></i> Ingresos</h3>
+                    <p class="stat-number">$93,970</p>
+                </div>
+            </div>
+            
+            <div class="admin-actions">
+                <button onclick="abrirGestionProductos()" class="btn btn--primary">
+                    <i class="fas fa-plus"></i> Gestionar Productos
+                </button>
+                <button onclick="verOrdenes()" class="btn btn--primary">
+                    <i class="fas fa-clipboard-list"></i> Ver Órdenes
+                </button>
+                <button onclick="gestionarUsuarios()" class="btn btn--primary">
+                    <i class="fas fa-user-cog"></i> Gestionar Usuarios
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!--FOOTER-->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__logo">
+                    <h2>Ferretería Industrial del Sur</h2>
+                    <p>Calidad y Confianza para tus Proyectos</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/5492995010054" class="social-link" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>  
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <a href="#inicio">Inicio</a>
+                    <a href="#categorias">Categorías</a>
+                    <a href="#productos">Productos</a>
+                    <a href="#contacto">Contacto</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Información de Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Av. Industrial 1234, Neuquen, Argentina</p>
+                    <p><i class="fas fa-phone"></i> +54 9 299 5010054</p>
+                    <p><i class="fas fa-envelope"></i> contacto@ferreteriadelsur.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Horario de Atención</h3>    
+                    <p><i class="fas fa-clock"></i> Lunes a Viernes: 8:00 - 19:00</p>
+                    <p><i class="fas fa-clock"></i> Sábado: 9:00 - 14:00</p>
+                    <p><i class="fas fa-clock"></i> Domingo: Cerrado</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 Ferretería Industrial del Sur. Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="./js/script.js"></script>
+    <style>
+    </style>
+</body>
+</html>
